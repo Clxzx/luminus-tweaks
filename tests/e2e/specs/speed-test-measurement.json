@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "speed-test-measurement",
+    "kind": "interactive",
+    "goal": "Run the network speed test and see the measured reading or a clear error state instead of numbers",
+    "requirementIndexes": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "acceptanceCriteriaIndexes": [
+      5
+    ],
+    "steps": [
+      "Sign in",
+      "Open the Speed Test screen",
+      "Press Start Test"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Speed Test"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Could not reach the speed test service"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "second-user-isolation",
+    "kind": "interactive",
+    "goal": "A second signed-in user sees none of the first user's activations",
+    "requirementIndexes": [
+      29
+    ],
+    "acceptanceCriteriaIndexes": [
+      9
+    ],
+    "persona": "second-member",
+    "steps": [
+      "Sign in"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "Activations used"
+      }
+    ]
+  }
+}

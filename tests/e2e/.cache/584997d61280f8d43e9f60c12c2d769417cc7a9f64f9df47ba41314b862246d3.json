@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T17:12:15.925Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Pricing\"",
+        "target": {
+          "role": "link",
+          "name": "Pricing"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "pricing-tiers.e2e.ts::pricing-tiers",
+      "targetId": "web",
+      "instructionDigest": "863fcc28b1cc9ca9c0afe69fd0521a8189fa75e1da946577e5d259cbaf5a29af",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Tapped the Pricing link in the primary nav; the app navigated to /pricing showing the \"Pricing & Account\" page with the current plan (Free), and Free/Plus ($5/mo)/Pro ($20/mo)/Lifetime ($50) tier cards with upgrade buttons.",
+    "startPath": "/",
+    "endPath": "/pricing",
+    "endAnchors": [
+      {
+        "text": "Plans"
+      },
+      {
+        "role": "heading",
+        "name": "Pricing & Account"
+      },
+      {
+        "text": "Compare tiers, see what each unlocks, and manage your plan. Free is capped at 10 activations; Lifetime is a one-time payment."
+      },
+      {
+        "text": "Your current plan"
+      },
+      {
+        "role": "heading",
+        "name": "Free"
+      },
+      {
+        "text": "You're on the Free plan. Upgrade any time to unlock more."
+      },
+      {
+        "text": "Status"
+      },
+      {
+        "text": "No renewal"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Optimization"
+      },
+      {
+        "role": "heading",
+        "name": "Tweak Library"
+      },
+      {
+        "text": "Real Windows performance changes, each with its exact command, expected effect and risk level."
+      },
+      {
+        "text": "Activations used"
+      },
+      {
+        "text": "Search tweaks"
+      },
+      {
+        "role": "searchbox",
+        "name": "Search tweaks",
+        "placeholder": "Search by name, command or effect…"
+      },
+      {
+        "text": "24 tweaks"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "endWaitMs": 11149,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

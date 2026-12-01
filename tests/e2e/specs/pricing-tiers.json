@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "pricing-tiers",
+    "kind": "interactive",
+    "goal": "Open the pricing screen and see all four tiers with their prices and unlocked features",
+    "requirementIndexes": [
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "acceptanceCriteriaIndexes": [
+      7
+    ],
+    "steps": [
+      "Sign in",
+      "Open the Pricing screen"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Plus"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Lifetime"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "$50"
+      }
+    ]
+  }
+}

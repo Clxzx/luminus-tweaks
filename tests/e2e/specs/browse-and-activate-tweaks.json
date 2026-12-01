@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "browse-and-activate-tweaks",
+    "kind": "interactive",
+    "goal": "Sign in, browse the tweak library, activate a safe tweak and see it marked Active with the activation counter updated",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      28,
+      29
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      10,
+      11
+    ],
+    "steps": [
+      "Sign in",
+      "Press the Activate button on the first safe tweak",
+      "Reload the page",
+      "Open the Tweak Library screen"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Active"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Tweak Library"
+      }
+    ]
+  }
+}

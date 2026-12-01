@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "device-scan-recommendations",
+    "kind": "interactive",
+    "goal": "Run a device scan and see the detected specs, unavailable specs marked as such, and recommended tweaks listed",
+    "requirementIndexes": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "acceptanceCriteriaIndexes": [
+      6
+    ],
+    "steps": [
+      "Sign in",
+      "Open the Device Scan screen",
+      "Press Scan My Device"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Device Scan"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Recommended"
+      }
+    ]
+  }
+}

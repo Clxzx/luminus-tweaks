@@ -1,0 +1,234 @@
+type Value = 
+ variant {
+   "bool": bool;
+   float: float64;
+   "int": int;
+   "nat": nat;
+   "null";
+   "text": text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TweakId = nat;
+type TweakCategory = 
+ variant {
+   commandPrompt;
+   powerPlan;
+   registry;
+   scheduledTask;
+   "service";
+ };
+type Tweak = 
+ record {
+   category: TweakCategory;
+   command: text;
+   description: text;
+   expectedEffect: text;
+   id: TweakId;
+   minTier: Tier;
+   name: text;
+   requiresReboot: bool;
+   risk: RiskLevel;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: HttpRequestResult;
+ };
+type Timestamp = int;
+type Tier = 
+ variant {
+   free;
+   lifetime;
+   plus;
+   pro;
+ };
+type SubscriptionStatus = 
+ variant {
+   active;
+   expired;
+   lifetime;
+   none;
+ };
+type Subscription = 
+ record {
+   renewsAt: opt Timestamp;
+   startedAt: opt Timestamp;
+   status: SubscriptionStatus;
+   tier: Tier;
+ };
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type SpeedTestResult = 
+ record {
+   downloadMbps: float64;
+   id: SpeedTestId;
+   latencyMs: float64;
+   measuredAt: Timestamp;
+   uploadMbps: float64;
+ };
+type SpeedTestId = nat;
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type ScanId = nat;
+type RiskLevel = 
+ variant {
+   advanced;
+   moderate;
+   safe;
+ };
+type Result__1 = 
+ variant {
+   err: Error;
+   ok;
+ };
+type Result = 
+ record {
+   hasMore: bool;
+   rows: vec vec Cell;
+ };
+type HttpRequestResult = 
+ record {
+   body: blob;
+   headers: vec HttpHeader;
+   status: nat;
+ };
+type HttpHeader = 
+ record {
+   name: text;
+   value: text;
+ };
+type Error = 
+ variant {
+   AmbiguousAttribute: record {
+                         field: text;
+                         sources: vec text;
+                       };
+   FrontendOriginMismatch: record {
+                             expected: vec text;
+                             got: text;
+                           };
+   FrontendOriginsNotConfigured;
+   MalformedCandid;
+   MissingField: text;
+   MixedSsoSources: record {
+                      otherKeys: vec text;
+                      ssoKeys: vec text;
+                    };
+   NoAttributes;
+   Stale: record {ageNs: nat;};
+   UnknownNonce;
+   UntrustedSsoSource: record {domain: text;};
+ };
+type DeviceSpecs = 
+ record {
+   cpuCores: opt nat;
+   cpuModel: opt text;
+   gpuModel: opt text;
+   osVersion: opt text;
+   ramGb: opt nat;
+   refreshRateHz: opt nat;
+   storageGb: opt nat;
+ };
+type DeviceScan = 
+ record {
+   id: ScanId;
+   recommendedTweakIds: vec TweakId;
+   scannedAt: Timestamp;
+   specs: DeviceSpecs;
+ };
+type CheckoutSession = 
+ record {
+   sessionId: text;
+   url: text;
+ };
+type CheckoutRequest = 
+ record {
+   cancelUrl: text;
+   successUrl: text;
+   tier: Tier;
+ };
+type ChatRole = 
+ variant {
+   assistant;
+   user;
+ };
+type ChatMessageId = nat;
+type ChatMessage = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   id: ChatMessageId;
+   role: ChatRole;
+ };
+type Cell = 
+ record {
+   name: text;
+   value: Value;
+ };
+type ActivationAllowance = 
+ record {
+   activationCount: nat;
+   activationLimit: opt nat;
+   remaining: opt nat;
+   tier: Tier;
+ };
+service : {
+  _initialize_access_control: () -> ();
+  _internet_identity_sign_in_finish: () -> (Result__1);
+  _internet_identity_sign_in_start: () -> (blob);
+  activateTweak: (tweakId: TweakId) -> (ActivationAllowance);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearChatHistory: () -> ();
+  confirmTierCheckout: (sessionId: text) -> (Subscription);
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createTierCheckout: (request: CheckoutRequest) -> (CheckoutSession);
+  deactivateTweak: (tweakId: TweakId) -> (ActivationAllowance);
+  execute: (qJson: text) -> (Result) query;
+  getActivationAllowance: () -> (ActivationAllowance) query;
+  getActivations: () -> (vec TweakId) query;
+  getApiDoc: () -> (text) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChatHistory: () -> (vec ChatMessage) query;
+  getLatestScan: () -> (opt DeviceScan) query;
+  getSpeedTestHistory: (limit: nat) -> (vec SpeedTestResult) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getSubscription: () -> (Subscription) query;
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  listTweaks: () -> (vec Tweak) query;
+  runSpeedTest: () -> (SpeedTestResult);
+  schema: () -> (text) query;
+  sendAssistantMessage: (prompt: text) -> (ChatMessage);
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  submitDeviceScan: (specs: DeviceSpecs) -> (DeviceScan);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

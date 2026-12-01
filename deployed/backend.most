@@ -1,0 +1,183 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__325781230<Principal, UserRole__256279894>
+  };
+type Activation__627905281 =
+  {activatedAt : Timestamp__301639476; tweakId : TweakId__823657395};
+type Activation__935387815 =
+  {activatedAt : Timestamp__771871407; tweakId : TweakId__338437223};
+type ChatMessageId__1046077332 = Nat;
+type ChatMessageId__214739293 = Nat;
+type ChatMessage__417841993 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : ChatMessageId__1046077332;
+    role : ChatRole__514912632
+  };
+type ChatMessage__907981869 =
+  {
+    content : Text;
+    createdAt : Timestamp__771871407;
+    id : ChatMessageId__214739293;
+    role : ChatRole__369400337
+  };
+type ChatRole__369400337 = {#assistant; #user};
+type ChatRole__514912632 = {#assistant; #user};
+type Data__665548332<K, V> =
+  {var count : Nat__428897543; kvs : [var ?(K, V)]};
+type DeviceScan__45486734 =
+  {
+    id : ScanId__198292568;
+    recommendedTweakIds : [TweakId__823657395];
+    scannedAt : Timestamp__301639476;
+    specs : DeviceSpecs__811314100
+  };
+type DeviceScan__479036399 =
+  {
+    id : ScanId__404574354;
+    recommendedTweakIds : [TweakId__338437223];
+    scannedAt : Timestamp__771871407;
+    specs : DeviceSpecs__336534564
+  };
+type DeviceSpecs__336534564 =
+  {
+    cpuCores : ?Nat;
+    cpuModel : ?Text;
+    gpuModel : ?Text;
+    osVersion : ?Text;
+    ramGb : ?Nat;
+    refreshRateHz : ?Nat;
+    storageGb : ?Nat
+  };
+type DeviceSpecs__811314100 =
+  {
+    cpuCores : ?Nat;
+    cpuModel : ?Text;
+    gpuModel : ?Text;
+    osVersion : ?Text;
+    ramGb : ?Nat;
+    refreshRateHz : ?Nat;
+    storageGb : ?Nat
+  };
+type Internal__617616743<K, V> =
+  {children : [var ?Node__400757006<K, V>]; data : Data__665548332<K, V>};
+type Leaf__911158411<K, V> = {data : Data__665548332<K, V>};
+type Map__30440623<K, V> =
+  {var root : Node__400757006<K, V>; var size : Nat__428897543};
+type Map__325781230<K, V> = Map__51224778<K, V>;
+type Map__51224778<K, V> = Map__30440623<K, V>;
+type Nat__428897543 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__769816496 =
+  {
+    accessControlState : AccessControlState__204832294;
+    activations :
+      Map__325781230<Principal,
+                      Map__325781230<TweakId__338437223,
+                                      Activation__935387815>>;
+    chatHistory : Map__325781230<Principal, [ChatMessage__907981869]>;
+    nextChatMessageId : {var value : ChatMessageId__214739293};
+    nextScanId : {var value : ScanId__404574354};
+    nextSpeedTestId : {var value : SpeedTestId__800711390};
+    scans : Map__325781230<Principal, [DeviceScan__479036399]>;
+    speedTests : Map__325781230<Principal, [SpeedTestResult__259620947]>;
+    stripeState : StripeState__843768948;
+    subscriptions : Map__325781230<Principal, Subscription__628920832>
+  };
+type Node__400757006<K, V> =
+  {#internal : Internal__617616743<K, V>; #leaf : Leaf__911158411<K, V>};
+type OldActor__512397517 = {};
+type ScanId__198292568 = Nat;
+type ScanId__404574354 = Nat;
+type SpeedTestId__146202937 = Nat;
+type SpeedTestId__800711390 = Nat;
+type SpeedTestResult__259620947 =
+  {
+    downloadMbps : Float;
+    id : SpeedTestId__800711390;
+    latencyMs : Float;
+    measuredAt : Timestamp__771871407;
+    uploadMbps : Float
+  };
+type SpeedTestResult__735855302 =
+  {
+    downloadMbps : Float;
+    id : SpeedTestId__146202937;
+    latencyMs : Float;
+    measuredAt : Timestamp__301639476;
+    uploadMbps : Float
+  };
+type StripeConfiguration__866172254 =
+  {allowedCountries : [Text]; secretKey : Text};
+type StripeConfiguration__915237244 =
+  {allowedCountries : [Text]; secretKey : Text};
+type StripeState__843768948 =
+  {var configuration : ?StripeConfiguration__915237244};
+type SubscriptionStatus__143242174 = {#active; #expired; #lifetime; #none};
+type SubscriptionStatus__473694714 = {#active; #expired; #lifetime; #none};
+type Subscription__628920832 =
+  {
+    renewsAt : ?Timestamp__771871407;
+    startedAt : ?Timestamp__771871407;
+    status : SubscriptionStatus__143242174;
+    tier : Tier__133701573
+  };
+type Subscription__929711557 =
+  {
+    renewsAt : ?Timestamp__301639476;
+    startedAt : ?Timestamp__301639476;
+    status : SubscriptionStatus__473694714;
+    tier : Tier__358240241
+  };
+type Tier__133701573 = {#free; #lifetime; #plus; #pro};
+type Tier__358240241 = {#free; #lifetime; #plus; #pro};
+type Timestamp__301639476 = Int;
+type Timestamp__771871407 = Int;
+type TweakId__338437223 = Nat;
+type TweakId__823657395 = Nat;
+type UserRole__256279894 = {#admin; #guest; #user};
+{
+  "00000000_000000" : OldActor__512397517 -> NewActor__769816496
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__325781230<Principal, UserRole__256279894>
+    };
+  stable activations :
+    {
+      var root :
+        Node__400757006<Principal,
+                         Map__325781230<TweakId__823657395,
+                                         Activation__627905281>>;
+      var size : Nat__428897543
+    };
+  stable chatHistory :
+    {
+      var root : Node__400757006<Principal, [ChatMessage__417841993]>;
+      var size : Nat__428897543
+    };
+  stable nextChatMessageId : {var value : ChatMessageId__1046077332};
+  stable nextScanId : {var value : ScanId__198292568};
+  stable nextSpeedTestId : {var value : SpeedTestId__146202937};
+  stable scans :
+    {
+      var root : Node__400757006<Principal, [DeviceScan__45486734]>;
+      var size : Nat__428897543
+    };
+  stable speedTests :
+    {
+      var root : Node__400757006<Principal, [SpeedTestResult__735855302]>;
+      var size : Nat__428897543
+    };
+  stable stripeState : {var configuration : ?StripeConfiguration__866172254};
+  stable subscriptions :
+    {
+      var root : Node__400757006<Principal, Subscription__929711557>;
+      var size : Nat__428897543
+    }
+};

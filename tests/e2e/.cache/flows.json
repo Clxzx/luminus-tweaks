@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "flows": {
+    "assistant-upgrade-prompt": {
+      "flowId": "assistant-upgrade-prompt",
+      "specDigest": "2eead197f2fac3280ebf74666b55f5298d80950f78a2ae8ef185311c6a1284d7",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T17:22:40.268Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "61fe12249685d5a4b8c7a87b9de037c9c64cfc0d2e2fa4b054338ff29f864523.json",
+        "d110bc4da6da09f5937f2b47a56f898ac218d306aa13c534449ce7afa8c8a1e6.json"
+      ],
+      "ranAfter": [
+        "browse-and-activate-tweaks",
+        "device-scan-recommendations",
+        "pricing-tiers"
+      ],
+      "ranWith": [
+        "browse-and-activate-tweaks",
+        "device-scan-recommendations",
+        "pricing-tiers",
+        "speed-test-measurement"
+      ],
+      "passedTree": "1c91b6e156d19a8f7ee50e252258d4c32d0a7b7a",
+      "visitedPaths": [
+        "/",
+        "/assistant"
+      ]
+    },
+    "browse-and-activate-tweaks": {
+      "flowId": "browse-and-activate-tweaks",
+      "specDigest": "b0d7cb78e9a376a309a0e5af1eec7a90c4ad2fed224eadda2fc83ca8f433fcf1",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T17:18:29.473Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "8c219b090fb966d1152f4a5453c0943eb6c75f0e936b6d351883027f6bc46871.json",
+        "e875b07868c3b92a5c303bc84ac1126ef727b1768da0005ceacf6eba431ac60d.json"
+      ],
+      "noChangeSteps": [
+        3
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "passedTree": "1c91b6e156d19a8f7ee50e252258d4c32d0a7b7a",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "device-scan-recommendations": {
+      "flowId": "device-scan-recommendations",
+      "specDigest": "09fdcec118fb70b192b8a98a99cd27bf524c56bb1a095152f2acadaa2de60244",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T17:18:29.476Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "b18d73a77d8c942b3f4c6d35327fcb3574afefbbfd907844544536fa9ef59aed.json",
+        "644351d63ae5f48cfc980514ef84debdcc53364858b0bd1aaac71d0b8236c3ab.json",
+        "c89d5e0af9cb6eeab1cdfb4d9d1c6c164775620e55a8a7b1629055e2f4f60969.json"
+      ],
+      "ranAfter": [
+        "browse-and-activate-tweaks"
+      ],
+      "ranWith": [
+        "browse-and-activate-tweaks",
+        "speed-test-measurement"
+      ],
+      "passedTree": "1c91b6e156d19a8f7ee50e252258d4c32d0a7b7a",
+      "visitedPaths": [
+        "/",
+        "/device-scan"
+      ]
+    },
+    "pricing-tiers": {
+      "flowId": "pricing-tiers",
+      "specDigest": "d7a2ec156ec325e18c0f359d89a54c877a662fb1847f3012208331798b378fe9",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T17:18:29.486Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "3bf44adc8602154f7f4dcd93e63e59813c25fb94ac6847268109f35fd8c59068.json",
+        "584997d61280f8d43e9f60c12c2d769417cc7a9f64f9df47ba41314b862246d3.json"
+      ],
+      "ranAfter": [
+        "browse-and-activate-tweaks",
+        "device-scan-recommendations"
+      ],
+      "ranWith": [
+        "browse-and-activate-tweaks",
+        "device-scan-recommendations",
+        "speed-test-measurement"
+      ],
+      "passedTree": "1c91b6e156d19a8f7ee50e252258d4c32d0a7b7a",
+      "visitedPaths": [
+        "/",
+        "/pricing"
+      ]
+    },
+    "second-user-isolation": {
+      "flowId": "second-user-isolation",
+      "specDigest": "368d41507485b7625660fcc9a77fabcc9aafc66c21c3b8d3946b8b2bbec7f849",
+      "status": "recorded",
+      "recordedAt": "2026-12-01T17:18:29.486Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "f30542d8bb17742e86ab12e07c4fe9f1d2819885090c336147ce2721a106ab2f.json"
+      ],
+      "ranAfter": [
+        "assistant-upgrade-prompt",
+        "browse-and-activate-tweaks",
+        "device-scan-recommendations",
+        "pricing-tiers"
+      ],
+      "ranWith": [
+        "assistant-upgrade-prompt",
+        "browse-and-activate-tweaks",
+        "device-scan-recommendations",
+        "pricing-tiers",
+        "speed-test-measurement"
+      ],
+      "passedTree": "1c91b6e156d19a8f7ee50e252258d4c32d0a7b7a",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "speed-test-measurement": {
+      "flowId": "speed-test-measurement",
+      "specDigest": "9456980d85401b1f70fbcebfcdd55a7dc3be1bb5efd38d9cf34a8778c8c503a2",
+      "status": "record-failed",
+      "recordedAt": "2026-12-01T17:25:08.832Z",
+      "recordedBy": "deepseek-v4.1-flash",
+      "entries": [
+        "6d052fe7d30f04fc6b6a94df84a610f2a7b13b8ebea763710e370a8616b800aa.json",
+        "97db43acf9e553a2c127fe492742cda79d8440088852ce439cc4619d07bbc5e6.json"
+      ],
+      "quarantined": true,
+      "quarantineFailure": "at steps[2] (\"Press Start Test\"): act ACTION_FAILED: agent.act failed: Pressed \"Start Test\" on the Speed Test screen; the button showed \"Testing…\" with status \"Measuring latency\", then returned to \"Start Test\"/\"Ready\" with an alert: \"Could not reach the speed test service — No reading was recorded. Check your connection and try again.\" A retry via \"Retry test\" produced the same error, so no measu…"
+    }
+  }
+}

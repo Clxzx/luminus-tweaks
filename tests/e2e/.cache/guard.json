@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "flows": {
+    "assistant-upgrade-prompt": {
+      "plan": [
+        "16499f35812cd515",
+        "3381a8e4b8afca07",
+        "735f315726664a57",
+        "75d5125bac8ee43a",
+        "9143cce3a4f7124b"
+      ],
+      "last": "passed"
+    },
+    "browse-and-activate-tweaks": {
+      "plan": [
+        "02b21730e7e6d1cb",
+        "0f39b406622056f8",
+        "1b269f468c4bffe4",
+        "2a5990412eafdfbb",
+        "2e30b975af64f082",
+        "3ffdbe1548c80c2c",
+        "40e6decb8671055f",
+        "41ab28b8115f54ee",
+        "4f321d0dc15892a5",
+        "587477cd64780c79",
+        "7d759248f697298a",
+        "7ff2c5c0cacd364c",
+        "9149edab5b05071d",
+        "93cbf3f84b972fc3",
+        "a76773049d3ab7f0",
+        "ad01471706b47249",
+        "c15dbe12ba0483d8",
+        "ca9339b1c2b449c8",
+        "d60681ea22135e6c",
+        "f920f8854c296368"
+      ],
+      "last": "passed"
+    },
+    "device-scan-recommendations": {
+      "plan": [
+        "900929b8b87a9348",
+        "a3dc5f506adf81a7",
+        "abe80e9707c8778e",
+        "b4f6eb6bfa8f9928",
+        "ff2a059c2b75265b"
+      ],
+      "last": "passed"
+    },
+    "pricing-tiers": {
+      "plan": [
+        "63976c41a6a3c3c1",
+        "69793c6ba9e6f9ef",
+        "764dae75a32d0aaf",
+        "8a6f0c42d0c61d82",
+        "f4b8aff7be361dc9",
+        "fc1dc76b1173111c"
+      ],
+      "last": "passed"
+    },
+    "second-user-isolation": {
+      "plan": [
+        "02b21730e7e6d1cb",
+        "3984798c076941ef"
+      ],
+      "last": "passed"
+    },
+    "speed-test-measurement": {
+      "plan": [
+        "3535210e840e2af9",
+        "4514efb7554f3e31",
+        "45e39403050a8db3",
+        "7cbb3a652f8926cb",
+        "eb52ea16e445c2c3"
+      ],
+      "last": "failed"
+    }
+  },
+  "order": [
+    "browse-and-activate-tweaks",
+    "speed-test-measurement",
+    "device-scan-recommendations",
+    "pricing-tiers",
+    "assistant-upgrade-prompt",
+    "second-user-isolation"
+  ]
+}

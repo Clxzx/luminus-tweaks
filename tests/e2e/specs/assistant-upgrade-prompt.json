@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "assistant-upgrade-prompt",
+    "kind": "interactive",
+    "goal": "A Free user opens the AI Assistant tab and sees an upgrade prompt instead of the chat",
+    "requirementIndexes": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "acceptanceCriteriaIndexes": [
+      8
+    ],
+    "steps": [
+      "Sign in",
+      "Open the AI Assistant screen"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "Tweak Library"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "Unlock the AI Assistant"
+      }
+    ]
+  }
+}

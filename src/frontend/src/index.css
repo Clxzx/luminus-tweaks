@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "DM Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.375rem;
+
+    /* Light mode — cool paper console (secondary; app defaults to dark) */
+    --background: 0.975 0.004 250;
+    --foreground: 0.17 0.012 250;
+    --card: 1.0 0.002 250;
+    --card-foreground: 0.17 0.012 250;
+    --popover: 1.0 0.002 250;
+    --popover-foreground: 0.17 0.012 250;
+
+    --primary: 0.56 0.17 132;
+    --primary-foreground: 0.15 0.03 132;
+
+    --secondary: 0.94 0.006 250;
+    --secondary-foreground: 0.26 0.012 250;
+    --muted: 0.94 0.006 250;
+    --muted-foreground: 0.48 0.012 250;
+
+    --accent: 0.56 0.17 132;
+    --accent-foreground: 0.15 0.03 132;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --success: 0.56 0.16 148;
+    --success-foreground: 0.98 0.005 148;
+    --warning: 0.7 0.15 78;
+    --warning-foreground: 0.2 0.04 78;
+
+    --border: 0.9 0.006 250;
+    --input: 0.9 0.006 250;
+    --ring: 0.56 0.17 132;
+
+    --chart-1: 0.62 0.17 132;
+    --chart-2: 0.58 0.13 200;
+    --chart-3: 0.7 0.15 78;
+    --chart-4: 0.55 0.2 25;
+    --chart-5: 0.6 0.12 260;
+
+    --sidebar: 0.965 0.005 250;
+    --sidebar-foreground: 0.2 0.012 250;
+    --sidebar-primary: 0.56 0.17 132;
+    --sidebar-primary-foreground: 0.15 0.03 132;
+    --sidebar-accent: 0.93 0.008 250;
+    --sidebar-accent-foreground: 0.24 0.012 250;
+    --sidebar-border: 0.9 0.006 250;
+    --sidebar-ring: 0.56 0.17 132;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.62 0.17 132),
+      oklch(0.5 0.15 145)
+    );
+    --gradient-subtle: linear-gradient(180deg, oklch(1 0 0 / 0.05), transparent);
+  }
+
+  .dark {
+    /* Dark mode — primary instrument-panel graphite */
+    --background: 0.145 0.008 250;
+    --foreground: 0.955 0.005 250;
+    --card: 0.185 0.01 250;
+    --card-foreground: 0.955 0.005 250;
+    --popover: 0.21 0.012 250;
+    --popover-foreground: 0.955 0.005 250;
+
+    --primary: 0.86 0.19 132;
+    --primary-foreground: 0.16 0.04 132;
+
+    --secondary: 0.235 0.012 250;
+    --secondary-foreground: 0.86 0.006 250;
+    --muted: 0.235 0.012 250;
+    --muted-foreground: 0.62 0.012 250;
+
+    --accent: 0.86 0.19 132;
+    --accent-foreground: 0.16 0.04 132;
+
+    --destructive: 0.66 0.2 25;
+    --destructive-foreground: 0.15 0.02 25;
+
+    --success: 0.82 0.16 148;
+    --success-foreground: 0.15 0.02 148;
+    --warning: 0.82 0.15 78;
+    --warning-foreground: 0.16 0.03 78;
+
+    --border: 0.3 0.012 250;
+    --input: 0.3 0.012 250;
+    --ring: 0.86 0.19 132;
+
+    --chart-1: 0.86 0.19 132;
+    --chart-2: 0.72 0.14 200;
+    --chart-3: 0.82 0.15 78;
+    --chart-4: 0.66 0.2 25;
+    --chart-5: 0.68 0.13 260;
+
+    --sidebar: 0.17 0.01 250;
+    --sidebar-foreground: 0.9 0.006 250;
+    --sidebar-primary: 0.86 0.19 132;
+    --sidebar-primary-foreground: 0.16 0.04 132;
+    --sidebar-accent: 0.235 0.014 250;
+    --sidebar-accent-foreground: 0.9 0.006 250;
+    --sidebar-border: 0.28 0.012 250;
+    --sidebar-ring: 0.86 0.19 132;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      oklch(0.86 0.19 132),
+      oklch(0.72 0.16 148)
+    );
+    --gradient-subtle: linear-gradient(180deg, oklch(1 0 0 / 0.04), transparent);
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-subtle {
+    background-image: var(--gradient-subtle);
+  }
+
+  /* Monospace measured-data readout treatment */
+  .readout {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Hairline grid texture for console surfaces */
+  .console-grid {
+    background-image: linear-gradient(
+        oklch(var(--border) / 0.5) 1px,
+        transparent 1px
+      ), linear-gradient(90deg, oklch(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

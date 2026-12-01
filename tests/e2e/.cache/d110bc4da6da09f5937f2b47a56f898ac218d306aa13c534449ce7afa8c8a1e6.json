@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T17:16:22.403Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"AI Assistant\"",
+        "target": {
+          "role": "link",
+          "name": "AI Assistant"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "assistant-upgrade-prompt.e2e.ts::assistant-upgrade-prompt",
+      "targetId": "web",
+      "instructionDigest": "ea93e02c1ed4ab91c67dfc0cf2419dd8f2aa04a215759492b87b20fd88c38c3c",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Tapped the \"AI Assistant\" nav link; the app navigated to /assistant showing the \"AI Assistant\" heading with an \"Unlock the AI Assistant\" Pro upsell and \"Current plan: Free\".",
+    "startPath": "/",
+    "endPath": "/assistant",
+    "endAnchors": [
+      {
+        "text": "Intelligence"
+      },
+      {
+        "role": "heading",
+        "name": "AI Assistant"
+      },
+      {
+        "text": "Ask about your device, tweaks and gaming performance. Included with Pro and Lifetime."
+      },
+      {
+        "role": "heading",
+        "name": "Unlock the AI Assistant"
+      },
+      {
+        "text": "The assistant reads your latest device scan and active tweaks to explain bottlenecks and recommend what to apply next. It is included with Pro and Lifetime plans."
+      },
+      {
+        "role": "link",
+        "name": "View plans"
+      },
+      {
+        "text": "Current plan: Free"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Optimization"
+      },
+      {
+        "role": "heading",
+        "name": "Tweak Library"
+      },
+      {
+        "text": "Real Windows performance changes, each with its exact command, expected effect and risk level."
+      },
+      {
+        "text": "Activations used"
+      },
+      {
+        "text": "Search tweaks"
+      },
+      {
+        "role": "searchbox",
+        "name": "Search tweaks",
+        "placeholder": "Search by name, command or effect…"
+      },
+      {
+        "text": "24 tweaks"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "endWaitMs": 10812,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

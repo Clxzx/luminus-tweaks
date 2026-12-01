@@ -1,0 +1,20 @@
+{
+  "overview": "Luminus Tweaks is a Windows gaming-optimization app with 24 real, documented tweaks, a live network speed tester, a device scan that recommends tweaks from your specs, and four subscription tiers including a Pro AI assistant.",
+  "features": [
+    "Browse 24 real Windows gaming tweaks with commands, descriptions and risk levels",
+    "Activate and deactivate tweaks with live progress and results",
+    "Measure real download, upload and ping speeds",
+    "Scan your device and get recommended tweaks from your specs",
+    "Free, Plus, Pro and Lifetime tiers with a 10-activation free limit",
+    "AI assistant tab for Pro and Lifetime members"
+  ],
+  "category": "system-optimization",
+  "tags": [
+    "gaming",
+    "windows",
+    "performance",
+    "optimization",
+    "subscriptions"
+  ],
+  "last_updated": "2026-12-01T17:00:43.045Z"
+}

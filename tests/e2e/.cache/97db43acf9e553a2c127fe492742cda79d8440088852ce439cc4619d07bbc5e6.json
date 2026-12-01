@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-01T17:11:40.368Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"Speed Test\"",
+        "target": {
+          "role": "link",
+          "name": "Speed Test"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "speed-test-measurement.e2e.ts::speed-test-measurement",
+      "targetId": "web",
+      "instructionDigest": "243f2bef6a9c1b252522693c2f78e15852fe27f5b07280edaf697303bfe5173c",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "caffeine-inference.chat",
+      "model": "deepseek-v4.1-flash"
+    },
+    "summary": "Tapped the \"Speed Test\" nav link; the app navigated to /speed-test showing the Speed Test heading, a \"Start Test\" button, a speed gauge with \"—\" Mbps and \"Ready\" status, and an empty \"Recent tests\" section (\"No measurements yet\").",
+    "startPath": "/",
+    "endPath": "/speed-test",
+    "endAnchors": [
+      {
+        "text": "Network"
+      },
+      {
+        "role": "heading",
+        "name": "Speed Test"
+      },
+      {
+        "text": "Measure real download, upload and latency readings, then track how they change over time."
+      },
+      {
+        "role": "button",
+        "name": "Start Test"
+      },
+      {
+        "role": "image",
+        "name": "Speed gauge, no reading yet"
+      },
+      {
+        "text": "—"
+      },
+      {
+        "text": "Mbps"
+      },
+      {
+        "text": "Ready"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "Optimization"
+      },
+      {
+        "role": "heading",
+        "name": "Tweak Library"
+      },
+      {
+        "text": "Real Windows performance changes, each with its exact command, expected effect and risk level."
+      },
+      {
+        "text": "Activations used"
+      },
+      {
+        "text": "Search tweaks"
+      },
+      {
+        "role": "searchbox",
+        "name": "Search tweaks",
+        "placeholder": "Search by name, command or effect…"
+      },
+      {
+        "text": "24 tweaks"
+      },
+      {
+        "role": "button",
+        "name": "All",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "endWaitMs": 10814,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
